@@ -1,7 +1,7 @@
 # TASK-001 — Rapikan landing page bridge
 
-- Status: ready
-- Owner: -
+- Status: doing
+- Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: `app/index.html` tampil rapi di preview FreeMilk, judul + 3 kartu agen + link repo terlihat, tidak ada link rusak.
 
