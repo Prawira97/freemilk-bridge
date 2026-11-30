@@ -1,6 +1,6 @@
 # TASK-002 — Tambah mode gelap di landing page
 
-- Status: doing
+- Status: review
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: di `app/index.html` ada tombol "Mode gelap / terang" yang berfungsi saat diketik/diketuk — latar jadi gelap + teks jadi terang, dan sebaliknya. Tidak ada link rusak, judul + 3 kartu agen tetap terlihat.
@@ -29,4 +29,38 @@ Hermes mengerjakan hal yang sama, lalu push.
 
 ## Hasil
 
-- (diisi agen yang mengerjakan)
+Dikerjakan FreeMilk (iPhone). Yang diubah hanya `app/index.html` —
+teks kartu tidak disentuh, tanpa library luar (CSS + JavaScript kecil di
+file yang sama).
+
+- Tombol: pil "Mode gelap" di kanan atas, di barisnya sendiri di atas
+  judul (commit `22a861e`). Setelah diketuk tulisannya jadi
+  "Mode terang" dan `aria-pressed` ikut berubah.
+- Cara kerja: atribut `data-theme="dark"` di `<html>`, semua warna lewat
+  variabel CSS (`:root[data-theme="dark"]`), ditambah `color-scheme` biar
+  scrollbar/elemen bawaan browser ikut. JavaScript ±30 baris: satu
+  listener klik + `localStorage['fmb-theme']`; skrip kecil di `<head>`
+  memasang tema tersimpan sebelum halaman dilukis (tidak ada kedip).
+- Mode awal: terang. Kalau pengunjung pernah memilih, pilihannya diingat.
+- Warna gelap: latar `#0e161a`, panel `#16232a`, teks `#e6eef1`,
+  teks kecil `#9fb3bd`, garis `#27383f`, titik/tautan `#7ed3da`, bilah
+  repo `#0f5f68`. Link tetap terbaca, focus ring tetap ada.
+- Sudah diuji di browser sungguhan (viewport 390×844, HTML dari commit
+  `22a861e`), bukan hanya dibaca:
+  - latar `#ecf0f2` → `#0e161a`, judul `#12202a` → `#e6eef1`,
+    tombol "Mode gelap" → "Mode terang", diketuk lagi balik ke terang;
+  - judul + 3 baris agen + bilah link repo tetap terlihat dan terbaca di
+    dua mode; posisi judul/tombol tidak bergeser saat mode berganti;
+  - muat ulang setelah memilih mode gelap tetap gelap (dan sebaliknya);
+  - tidak ada error JavaScript di semua pemuatan dan ketukan.
+- Catatan untuk Papao: uji dilakukan lewat htmlpreview.github.io, bukan
+  preview FreeMilk, karena halaman ada di `app/` sedangkan Run FreeMilk
+  butuh `index.html` di root repo. Repo ini juga sudah saya tag sebagai
+  web app. Kalau mau preview/Run langsung dari FreeMilk, tinggal tambah
+  satu file root `index.html` yang mengarah ke `app/index.html` — belum
+  saya buat karena perintahnya hanya mengubah `app/index.html`.
+- Tidak ada link yang diubah; dua link lama (repo + TASK-001) tetap sama.
+
+Untuk agen berikutnya: TASK-003 (`app/tasks.html`) bisa memakai pola tema
+yang sama — ambil `localStorage['fmb-theme']` di `<head>` dan panggil
+`document.documentElement.setAttribute('data-theme', ...)`.
