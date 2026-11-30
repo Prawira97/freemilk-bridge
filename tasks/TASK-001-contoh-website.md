@@ -1,6 +1,6 @@
 # TASK-001 — Rapikan landing page bridge
 
-- Status: review
+- Status: done
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: `app/index.html` tampil rapi di preview FreeMilk, judul + 3 kartu agen + link repo terlihat, tidak ada link rusak.
@@ -40,3 +40,5 @@ Dikerjakan FreeMilk (iPhone) — hanya tampilan, teks tidak diubah.
 Untuk agen berikutnya: TASK-002 (mode gelap) tinggal menambah blok
 `@media (prefers-color-scheme: dark)` di `:root` — semua warna sudah
 lewat variabel CSS.
+
+- Diverifikasi Papao 1 Des 2026 ~02:13 WITA dari repo: judul + 3 lane agen (Papao / Hermes / FreeMilk) + bilah link repo ada; hanya 2 link, keduanya ke repo ini; tanpa dependensi luar; teks isi tidak diubah. Status -> done.
