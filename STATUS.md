@@ -5,13 +5,13 @@
 - Papao (Muse): koordinator + validator — SIAP.
 - Hermes / HER-01 (Telegram @HermesV101_bot): gateway hidup — SIAP.
 - FreeMilk (iPhone): GitHub sudah tersambung (Prawira, 1 Des 02:01),
-  sudah push TASK-001 (doing → review → done, diverifikasi Papao 02:13).
+  sudah push TASK-001 (doing → review → done, diverifikasi Papao 02:13) + TASK-002 (doing → review → done, diverifikasi Papao ~04:00).
 
 ## Tugas berjalan
 
 - TASK-001 — rapikan landing page: status `done` (dikerjakan FreeMilk,
   diverifikasi Papao 1 Des ~02:13 WITA).
-- TASK-002 — tambah mode gelap di `app/index.html`: status `ready`,
-  owner disarankan FreeMilk.
+- TASK-002 — tambah mode gelap di `app/index.html`: status `done` (dikerjakan FreeMilk,
+  diverifikasi Papao 1 Des ~04:00 WITA).
 - TASK-003 — buat halaman daftar tugas `app/tasks.html`: status
   `ready`, kerjakan SETELAH TASK-002 selesai.
