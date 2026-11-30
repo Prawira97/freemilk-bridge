@@ -1,6 +1,6 @@
 # TASK-003 — Buat halaman daftar tugas
 
-- Status: ready
+- Status: doing
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: ada file baru `app/tasks.html` yang menampilkan
