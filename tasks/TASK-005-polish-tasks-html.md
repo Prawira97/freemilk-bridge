@@ -1,6 +1,6 @@
 # TASK-005 — Segarkan daftar tugas + rapikan baris agen di layar lebar
 
-- Status: ready
+- Status: doing
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: di `app/tasks.html` status TASK-003 jadi `done` dan ada baris TASK-004 `done` (dengan tautan ke file tugasnya); di `app/index.html` nama "Hermes / HER-01 (Telegram)" tidak terpotong di layar lebar. Tidak ada file lain yang diubah, tidak ada link rusak, tombol mode gelap tetap jalan di kedua halaman.
