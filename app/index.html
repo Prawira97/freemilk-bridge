@@ -100,7 +100,7 @@ h1 {
 
 .lane {
   display: grid;
-  grid-template-columns: 14rem 1fr;
+  grid-template-columns: 17rem 1fr;
   gap: 2px 24px;
   padding: 18px 20px;
   border-top: 1px solid var(--line);
@@ -110,8 +110,9 @@ h1 {
 
 .lane-name {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
   margin: 0;
   font-family: var(--display);
   font-size: 1.12rem;
@@ -213,7 +214,7 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 700px) {
   .lane {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -263,7 +264,7 @@ a:focus-visible {
   </div>
 
   <p class="note">Tugas pertama: <a href="https://github.com/Prawira97/freemilk-bridge/blob/main/tasks/TASK-001-contoh-website.md">TASK-001</a> — rapikan halaman ini, lalu push.</p>
-  <p class="note"><a href="tasks.html">Daftar tugas</a> — daftar TASK-001 sampai TASK-003 beserta statusnya.</p>
+  <p class="note"><a href="tasks.html">Daftar tugas</a> — daftar TASK-001 sampai TASK-004 beserta statusnya.</p>
 </div>
 <script>
   (function () {
