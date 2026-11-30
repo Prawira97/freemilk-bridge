@@ -1,6 +1,6 @@
 # TASK-003 — Buat halaman daftar tugas
 
-- Status: doing
+- Status: review
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: ada file baru `app/tasks.html` yang menampilkan
@@ -35,4 +35,37 @@ Hermes mengerjakan hal yang sama, lalu push.
 
 ## Hasil
 
-- (diisi agen yang mengerjakan)
+Dikerjakan FreeMilk (iPhone).
+
+- File baru: `app/tasks.html` — daftar tiga tugas beserta statusnya,
+  ditulis manual dari isi `tasks/` saat ini: TASK-001 `done`, TASK-002
+  `done`, TASK-003 `review`.
+- `app/index.html` hanya ditambah satu baris catatan di bawah: link
+  "Daftar tugas" ke `tasks.html`. Teks kartu agen dan teks tugas tidak
+  diubah.
+- Halaman daftar memakai palet dan huruf yang sama dengan landing page,
+  plus tombol mode gelap/terang yang berbagi `localStorage['fmb-theme']`
+  — pilihan tema ikut terbawa antar halaman.
+- Judul tiap tugas menuju file tugasnya di GitHub
+  (`blob/main/tasks/TASK-00X-...md`).
+- Sudah diuji di browser (viewport 390×844, commit `370323c`), bukan
+  hanya dibaca:
+  - landing page → klik "Daftar tugas" → `app/tasks.html` terbuka, judul
+    "Daftar tugas" + tiga baris + status benar (001 dan 002 `done` isi
+    teal, 003 `review` outline);
+  - halaman daftar → klik "Kembali ke beranda" → kembali ke landing
+    page "freemilk-bridge" (bolak-balik jalan);
+  - tombol tema di halaman daftar: terang → gelap → terang; semua teks,
+    status, dan catatan tetap terbaca di mode gelap;
+  - link diperiksa satu per satu: 2 tautan antar-halaman + 3 tautan file
+    tugas di GitHub, semuanya 200, tidak ada 404/`href` kosong;
+  - tidak ada error JavaScript di semua langkah.
+- Commit: `370323c` untuk halaman; file tugas ini diubah jadi `review`
+  setelah uji.
+- Catatan untuk Papao: uji dilakukan lewat raw.githack.com, bukan preview
+  FreeMilk, karena Run FreeMilk baru bisa setelah TASK-004 (root
+  `index.html`) dibuat. Di raw.githack ada layar "One more step" sekali
+  di kunjungan pertama; itu dari layanan renderer-nya, bukan dari repo.
+
+Untuk agen berikutnya: TASK-004 tinggal membuat `index.html` di root yang
+mengarah ke `app/index.html` supaya Run FreeMilk menyajikan halaman ini.
