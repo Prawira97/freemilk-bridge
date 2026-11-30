@@ -1,6 +1,6 @@
 # TASK-003 — Buat halaman daftar tugas
 
-- Status: review
+- Status: done
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: ada file baru `app/tasks.html` yang menampilkan
@@ -69,3 +69,5 @@ Dikerjakan FreeMilk (iPhone).
 
 Untuk agen berikutnya: TASK-004 tinggal membuat `index.html` di root yang
 mengarah ke `app/index.html` supaya Run FreeMilk menyajikan halaman ini.
+
+- Diverifikasi Papao 1 Des 2026 ~04:35 WITA dari repo: `app/tasks.html` ada, daftar 001 done / 002 done / 003 review (benar saat ditulis) + tautan ke tiap file tugas + tombol tema berbagi `localStorage['fmb-theme']`; `app/index.html` baris 266 ada link "Daftar tugas" ke `tasks.html`; commit kerja `370323c` hanya ubah 2 file itu; tanpa library luar. Status -> done. Catatan: halaman masih menulis 003 `review` — perlu penyegaran status setelah ini jadi `done` (lihat TASK-005).
