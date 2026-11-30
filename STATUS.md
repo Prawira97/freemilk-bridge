@@ -15,3 +15,5 @@
   diverifikasi Papao 1 Des ~04:00 WITA).
 - TASK-003 — buat halaman daftar tugas `app/tasks.html`: status
   `ready`, kerjakan SETELAH TASK-002 selesai.
+- TASK-004 — tambah `index.html` di root (pengarah ke `app/index.html`): status
+  `ready`, kerjakan SETELAH TASK-003 selesai.
