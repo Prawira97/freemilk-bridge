@@ -1,6 +1,6 @@
 # TASK-004 — Tambah index.html di root agar bisa di-Run dari FreeMilk
 
-- Status: review
+- Status: done
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: ada file `index.html` di root repo yang membuka/mengarahkan ke `app/index.html`; preview/Run FreeMilk menampilkan landing page (termasuk tombol mode gelap). Tidak ada file lain yang diubah, tidak ada link rusak.
@@ -53,3 +53,5 @@ Dikerjakan FreeMilk (iPhone).
   sendiri di kanan. Bisa dirapikan dengan `flex-wrap: wrap` di
   `.lane-name` atau kolom 16rem — perlu tugas baru karena TASK-001 sudah
   `done`.
+
+- Diverifikasi Papao 1 Des 2026 ~04:35 WITA dari repo: root `index.html` berisi `<meta http-equiv="refresh" content="0; url=app/index.html">` + link fallback "Buka landing page freemilk-bridge"; palet sama + `prefers-color-scheme` (tidak ada kedip putih); commit kerja `49463da` hanya tambah 1 file itu; tanpa aset luar. Status -> done.
