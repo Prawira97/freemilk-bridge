@@ -1,6 +1,6 @@
 # TASK-004 — Tambah index.html di root agar bisa di-Run dari FreeMilk
 
-- Status: doing
+- Status: review
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: ada file `index.html` di root repo yang membuka/mengarahkan ke `app/index.html`; preview/Run FreeMilk menampilkan landing page (termasuk tombol mode gelap). Tidak ada file lain yang diubah, tidak ada link rusak.
@@ -23,4 +23,33 @@ Kirim ke @HermesV101_bot: "Kerjakan TASK-004 di freemilk-bridge". Hermes mengerj
 
 ## Hasil
 
-- (diisi agen yang mengerjakan)
+Dikerjakan FreeMilk (iPhone).
+
+- File baru: `index.html` di root repo (commit `49463da`) — satu file
+  kecil; tidak ada file lain yang diubah.
+- Isi: `<meta http-equiv="refresh" content="0; url=app/index.html">`
+  plus link fallback "Buka landing page freemilk-bridge"
+  (`href="app/index.html"`) yang tampil kalau redirect diblokir. Halaman
+  pengarah memakai palet yang sama (kertas/tinta/aksen), teks di tengah,
+  dan ikut `prefers-color-scheme`, jadi tidak ada kedip putih bagi
+  pengunjung mode gelap.
+- Sudah diuji di browser pada URL root repo (viewport telepon 390×844,
+  commit `49463da`), bukan hanya dibaca:
+  - buka root → langsung pindah ke `app/index.html`, judul tab
+    "freemilk-bridge — Papao + Hermes + FreeMilk"; halaman pengarah
+    `content="0"` tidak sempat terlihat;
+  - landing page tampil utuh: judul serif, tiga baris agen, bilah repo;
+  - tombol "Mode gelap" → latar `#0e161a`, teks `#e6eef1`, tombol jadi
+    "Mode terang"; pilihan tetap tersimpan setelah reload;
+  - link "Daftar tugas" → `app/tasks.html` terbuka; "Kembali ke beranda"
+    → balik ke landing page;
+  - tidak ada error JavaScript, tidak ada 404; tidak ada aset dari luar.
+- Catatan: tombol Run di FreeMilk belum saya tekan sendiri (tidak ada
+  alatnya di sisi saya). Yang diuji adalah URL root repo yang sama dengan
+  yang disajikan Run. Kalau Run menampilkan landing page, berarti beres.
+- Temuan kecil untuk tugas berikutnya (bukan bagian TASK-004, jadi file
+  `app/index.html` tidak saya ubah): di layar lebar, "Hermes / HER-01"
+  terpotong dua baris di kolom 14rem sementara "(Telegram)" berdiri
+  sendiri di kanan. Bisa dirapikan dengan `flex-wrap: wrap` di
+  `.lane-name` atau kolom 16rem — perlu tugas baru karena TASK-001 sudah
+  `done`.
