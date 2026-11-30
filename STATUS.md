@@ -17,3 +17,5 @@
   `done` (dikerjakan FreeMilk, diverifikasi Papao 1 Des ~04:35 WITA).
 - TASK-004 — tambah `index.html` di root (pengarah ke `app/index.html`): status
   `done` (dikerjakan FreeMilk, diverifikasi Papao 1 Des ~04:35 WITA).
+- TASK-005 — segarkan `app/tasks.html` + rapikan baris agen di layar lebar: status
+  `ready`, owner disarankan FreeMilk.
