@@ -1,6 +1,6 @@
 # TASK-002 — Tambah mode gelap di landing page
 
-- Status: ready
+- Status: doing
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: di `app/index.html` ada tombol "Mode gelap / terang" yang berfungsi saat diketik/diketuk — latar jadi gelap + teks jadi terang, dan sebaliknya. Tidak ada link rusak, judul + 3 kartu agen tetap terlihat.
