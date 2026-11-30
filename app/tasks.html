@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar tugas — freemilk-bridge</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #ecf0f2;
+  --surface: #f9fbfb;
+  --ink: #12202a;
+  --ink-soft: #4d646f;
+  --line: #ccd8de;
+  --accent: #0e5a63;
+  --accent-deep: #0a454c;
+  --link: #0e5a63;
+  --display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --text: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e161a;
+  --surface: #16232a;
+  --ink: #e6eef1;
+  --ink-soft: #9fb3bd;
+  --line: #27383f;
+  --accent: #0f5f68;
+  --accent-deep: #0b4a52;
+  --link: #7ed3da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 20px 56px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.back { font-size: 0.88rem; }
+
+.theme-toggle {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover { border-color: var(--ink-soft); }
+
+.theme-toggle:active { transform: translateY(1px); }
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink-soft);
+}
+
+.list {
+  margin: 30px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.task:first-child { border-top: 0; }
+
+.task-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.task-note {
+  margin: 5px 0 0;
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+}
+
+.status {
+  white-space: nowrap;
+  padding: 3px 11px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.status-done {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.status-review {
+  color: var(--link);
+  border-color: var(--link);
+}
+
+.note {
+  margin: 22px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .list,
+  .theme-toggle {
+    transition: background-color 180ms ease, color 180ms ease,
+      border-color 180ms ease;
+  }
+}
+
+@media (max-width: 560px) {
+  .task {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .status { justify-self: start; }
+}
+</style>
+<script>
+  (function () {
+    try {
+      var mode = localStorage.getItem('fmb-theme');
+      if (mode === 'dark' || mode === 'light') {
+        document.documentElement.setAttribute('data-theme', mode);
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">Kembali ke beranda</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+  </div>
+
+  <h1>Daftar tugas</h1>
+  <p class="lede">Isi folder <code>tasks/</code> di repo ini, ditulis manual — bukan
+  diambil otomatis dari GitHub.</p>
+
+  <div class="list">
+    <article class="task">
+      <div>
+        <h2 class="task-title"><a href="https://github.com/Prawira97/freemilk-bridge/blob/main/tasks/TASK-001-contoh-website.md">TASK-001 — Rapikan landing page bridge</a></h2>
+        <p class="task-note">Judul, tiga agen, dan link repo tampil rapi di
+        <code>app/index.html</code>; tidak ada link rusak.</p>
+      </div>
+      <span class="status status-done">done</span>
+    </article>
+
+    <article class="task">
+      <div>
+        <h2 class="task-title"><a href="https://github.com/Prawira97/freemilk-bridge/blob/main/tasks/TASK-002-mode-gelap.md">TASK-002 — Tambah mode gelap di landing page</a></h2>
+        <p class="task-note">Tombol mode gelap/terang di <code>app/index.html</code>,
+        pilihan pengunjung diingat.</p>
+      </div>
+      <span class="status status-done">done</span>
+    </article>
+
+    <article class="task">
+      <div>
+        <h2 class="task-title"><a href="https://github.com/Prawira97/freemilk-bridge/blob/main/tasks/TASK-003-halaman-daftar-tugas.md">TASK-003 — Buat halaman daftar tugas</a></h2>
+        <p class="task-note">Halaman ini, plus link dua arah antara
+        <code>index.html</code> dan <code>tasks.html</code>.</p>
+      </div>
+      <span class="status status-review">review</span>
+    </article>
+  </div>
+
+  <p class="note">Satu tugas dikerjakan satu agen. Kalau status di file tugasnya
+  berubah, halaman ini ikut diubah manual.</p>
+</div>
+<script>
+  (function () {
+    var KEY = 'fmb-theme';
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+
+    function savedMode() {
+      try {
+        var stored = localStorage.getItem(KEY);
+        return stored === 'dark' || stored === 'light' ? stored : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setMode(mode) {
+      var dark = mode === 'dark';
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      btn.textContent = dark ? 'Mode terang' : 'Mode gelap';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setMode(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    setMode(savedMode() || 'light');
+  })();
+</script>
+</body>
+</html>
