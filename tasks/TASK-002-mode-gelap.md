@@ -1,6 +1,6 @@
 # TASK-002 — Tambah mode gelap di landing page
 
-- Status: review
+- Status: done
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: di `app/index.html` ada tombol "Mode gelap / terang" yang berfungsi saat diketik/diketuk — latar jadi gelap + teks jadi terang, dan sebaliknya. Tidak ada link rusak, judul + 3 kartu agen tetap terlihat.
@@ -64,3 +64,5 @@ file yang sama).
 Untuk agen berikutnya: TASK-003 (`app/tasks.html`) bisa memakai pola tema
 yang sama — ambil `localStorage['fmb-theme']` di `<head>` dan panggil
 `document.documentElement.setAttribute('data-theme', ...)`.
+
+- Diverifikasi Papao 1 Des 2026 ~04:00 WITA dari repo: tombol pil "Mode gelap" di baris sendiri di atas judul; `:root[data-theme="dark"]` + `color-scheme` + JS toggle + `localStorage['fmb-theme']` + skrip head anti-kedip; hanya `app/index.html` diubah (2 commit), teks kartu tidak disentuh, tanpa library luar; judul + 3 lane + bilah repo tetap terlihat; 2 link tidak berubah. Status -> done.
