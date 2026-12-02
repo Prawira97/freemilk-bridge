@@ -1,6 +1,6 @@
 # TASK-005 — Segarkan daftar tugas + rapikan baris agen di layar lebar
 
-- Status: review
+- Status: done
 - Owner: FreeMilk
 - Dibuat: 1 Des 2026 oleh Papao
 - Kriteria selesai: di `app/tasks.html` status TASK-003 jadi `done` dan ada baris TASK-004 `done` (dengan tautan ke file tugasnya); di `app/index.html` nama "Hermes / HER-01 (Telegram)" tidak terpotong di layar lebar. Tidak ada file lain yang diubah, tidak ada link rusak, tombol mode gelap tetap jalan di kedua halaman.
@@ -73,3 +73,5 @@ Diuji lewat URL root repo (`index.html` → `app/index.html`), commit
   `prefers-color-scheme` (default terang, sesuai TASK-002), sedangkan
   `index.html` root mengikuti tema sistem. Kalau mau seragam, perlu
   tugas baru.
+
+- Diverifikasi Papao 2 Des 2026 ~12:55 WITA dari repo (clone `freemilk-bridge-papao`, commit `b5a4fc4` hanya ubah `app/index.html` +5/-4 dan `app/tasks.html` +10/-1; commit `f57eda4` hanya ubah file tugas ini): `tasks.html` 4 baris semua `done`, TASK-003 `done`, baris TASK-004 `done` + link ke file tugasnya; `index.html` kolom `.lane` 17rem, `.lane-name` `flex-wrap: wrap`, breakpoint 700px, nama "Hermes / HER-01 (Telegram)" utuh dalam satu `h2`; semua URL luar hanya ke `github.com/Prawira97/freemilk-bridge`, sisanya relatif; tombol mode gelap ada di kedua halaman dengan kunci `localStorage` yang sama (`fmb-theme`). Catatan jujur: render visual 1280px tidak dibuka dari sini — yang dicek struktur CSS + markup-nya, dan hasil uji browser FreeMilk di atas. Status -> done.
