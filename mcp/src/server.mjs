@@ -153,6 +153,19 @@ tools.push(
     annotations: { readOnlyHint: true, openWorldHint: true } },
 );
 
+tools.push(
+  { name: "papao_get_shared_memory",
+    description: "Baca memori bersama Papao-FreeMilk-Hermes (aturan dan konteks kerja bersama yang aman dibagikan).",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } },
+  { name: "papao_search_shared_memory",
+    description: "Cari kata kunci di memori bersama Papao-FreeMilk-Hermes dan kembalikan baris yang cocok.",
+    inputSchema: { type: "object", properties: {
+      query: { type: "string", minLength: 2 } },
+      required: ["query"], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } },
+);
+
 async function callTool(name, args = {}) {
 
   const listCat = name.match(/^papao_list_(prompt|bug|airdrop|testnet|agentic)$/);
@@ -189,6 +202,18 @@ async function callTool(name, args = {}) {
       summary[cat] = { label: CATEGORY_LABELS[cat], total: inCat.length, by_status: byStatus };
     }
     return { total_items: items.length, categories: summary };
+  }
+
+  if (name === "papao_get_shared_memory") {
+    const f = await readFile("memory/SHARED-MEMORY.md");
+    return { path: f.path, url: f.html_url, content: f.content };
+  }
+  if (name === "papao_search_shared_memory") {
+    const q = String(args.query || "").toLowerCase();
+    if (q.length < 2) throw new Error("Kata kunci minimal 2 karakter");
+    const f = await readFile("memory/SHARED-MEMORY.md");
+    const lines = f.content.split("\n").filter((l) => l.toLowerCase().includes(q));
+    return { query: args.query, count: lines.length, lines };
   }
   if (name === "papao_bridge_status") {
     const [repo, items] = await Promise.all([gh(`/repos/${REPO}`), allItems()]);
