@@ -114,7 +114,82 @@ const tools = [
     annotations: { readOnlyHint: true, openWorldHint: true } },
 ];
 
+// Tool khusus per kategori + pencarian/antrean, supaya FreeMilk melihat
+// fungsi Prompt/Bug/Airdrop/Testnet/Agentic secara terpisah.
+const CATEGORY_LABELS = { prompt: "Tugas Prompt", bug: "Temuan Bug",
+  airdrop: "Garapan Airdrop", testnet: "Garapan Testnet", agentic: "Garapan Agentic" };
+for (const cat of CATEGORIES) {
+  tools.push({ name: `papao_list_${cat}`,
+    description: `Daftar ${CATEGORY_LABELS[cat]} di antrean bersama Papao-FreeMilk. Filter status opsional.`,
+    inputSchema: { type: "object", properties: {
+      status: { type: "string", enum: [...STATUSES, "done"] } },
+      additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } });
+  tools.push({ name: `papao_create_${cat}`,
+    description: `Buat ${CATEGORY_LABELS[cat]} baru untuk Papao. Masuk antrean bersama status ready. Butuh mode tulis aktif di server.`,
+    inputSchema: { type: "object", properties: {
+      title: { type: "string", minLength: 3 },
+      body: { type: "string", minLength: 3, description: "Perintah/temuan lengkap. Jangan masukkan secret, seed phrase, private key, atau password." },
+      criteria: { type: "string", description: "Kriteria selesai yang bisa dicek." },
+      owner: { type: "string", enum: ["Papao", "FreeMilk", "Hermes"], default: "Papao" } },
+      required: ["title", "body"], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true } });
+}
+tools.push(
+  { name: "papao_search_items",
+    description: "Cari item Papao-FreeMilk berdasarkan kata kunci di judul dan isi. Filter kategori opsional.",
+    inputSchema: { type: "object", properties: {
+      query: { type: "string", minLength: 2 },
+      category: { type: "string", enum: CATEGORIES } },
+      required: ["query"], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } },
+  { name: "papao_ready_queue",
+    description: "Antrean item berstatus ready yang menunggu dikerjakan Papao/FreeMilk/Hermes, semua kategori.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } },
+  { name: "papao_category_summary",
+    description: "Ringkasan jumlah item per kategori (prompt, bug, airdrop, testnet, agentic) dan per status di tiap kategori.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: true } },
+);
+
 async function callTool(name, args = {}) {
+
+  const listCat = name.match(/^papao_list_(prompt|bug|airdrop|testnet|agentic)$/);
+  if (listCat) {
+    let items = (await allItems()).filter((i) => i.category === listCat[1]);
+    if (args.status) items = items.filter((i) => i.status === args.status);
+    return { category: listCat[1], count: items.length, items };
+  }
+  const createCat = name.match(/^papao_create_(prompt|bug|airdrop|testnet|agentic)$/);
+  if (createCat) return callTool("papao_create_item", { ...args, category: createCat[1] });
+  if (name === "papao_search_items") {
+    const q = String(args.query || "").toLowerCase();
+    if (q.length < 2) throw new Error("Kata kunci minimal 2 karakter");
+    let items = await allItems();
+    if (args.category) items = items.filter((i) => i.category === args.category);
+    const hits = [];
+    for (const i of items) {
+      const f = await readFile(i.path);
+      if (i.title.toLowerCase().includes(q) || f.content.toLowerCase().includes(q)) hits.push(i);
+    }
+    return { query: args.query, count: hits.length, items: hits };
+  }
+  if (name === "papao_ready_queue") {
+    const items = (await allItems()).filter((i) => i.status === "ready");
+    return { count: items.length, items };
+  }
+  if (name === "papao_category_summary") {
+    const items = await allItems();
+    const summary = {};
+    for (const cat of CATEGORIES) {
+      const inCat = items.filter((i) => i.category === cat);
+      const byStatus = {};
+      for (const i of inCat) byStatus[i.status] = (byStatus[i.status] || 0) + 1;
+      summary[cat] = { label: CATEGORY_LABELS[cat], total: inCat.length, by_status: byStatus };
+    }
+    return { total_items: items.length, categories: summary };
+  }
   if (name === "papao_bridge_status") {
     const [repo, items] = await Promise.all([gh(`/repos/${REPO}`), allItems()]);
     const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
@@ -217,7 +292,7 @@ const server = http.createServer(async (req, res) => {
     if (msg.method === "initialize") return reply({
       protocolVersion: msg.params?.protocolVersion || "2025-03-26",
       capabilities: { tools: {} },
-      serverInfo: { name: "papao-freemilk-bridge", version: "0.1.0" },
+      serverInfo: { name: "papao-freemilk-bridge", version: "0.2.0" },
       instructions: "Jembatan bersama Papao-FreeMilk. Kategori: prompt, bug, airdrop, testnet, agentic. Jangan pernah mengirim secret/seed/private key/password ke tool mana pun." });
     if (msg.method === "ping") return reply({});
     if (msg.method === "tools/list") return reply({ tools });
