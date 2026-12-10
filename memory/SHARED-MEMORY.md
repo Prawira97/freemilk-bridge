@@ -11,6 +11,17 @@ Isinya hanya ringkasan kerja yang aman dibagikan. Dilarang menulis secret, seed 
 - Garapan: kerjakan yang gratis/testnet dan aman; berhenti untuk mainnet/dana asli, approval/permit, deposit, pembayaran, mint berbayar, dan signature tidak terbaca.
 - Jangan pernah meminta atau menyimpan seed phrase/private key/password lewat antrean ini.
 
+## Rantai kerja bersama
+
+- Protokol lengkap: `AGENTS.md`. Papan semua kategori: `BOARD.md` (otomatis).
+- Tugas berat dipecah: satu item induk + item tahap anak (`- Induk: ITEM-NNN`,
+  `- Tahap: riset | bangun | uji | verifikasi`, `- Serah ke: <agen>`).
+- Satu item dipegang satu agen pada satu waktu; hanya pemegang `doing`.
+- Serah-terima ditulis di file item: `## Bukti` + `## Hasil`, bukan di chat.
+- Playbook per kategori: `playbooks/bug.md`, `airdrop.md`, `testnet.md`, `agentic.md`.
+- Bukti minimum wajib sebelum `review`; Papao menetapkan `done` hanya dari
+  bukti di repo.
+
 ## Status integrasi
 - MCP Papao FreeMilk Bridge terdeploy di Manufact dan dipakai bersama Papao, FreeMilk, dan Hermes.
 - Antrean dan memori bersama ini adalah konteks bersama; model tiap agent tetap terpisah.

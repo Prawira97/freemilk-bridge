@@ -29,6 +29,17 @@ menulis lewat inbox, Papao yang menggabungkan ke kanonik.
 4. Prawira yang memutuskan. Tidak ada submit, bayar, kirim, posting,
    atau klaim apa pun tanpa perintah eksplisit Prawira.
 
+## Tiga agen satu rantai kerja
+
+Tugas berat (bug bounty, airdrop, testnet, agentic) tidak dikerjakan satu
+item raksasa: Papao memecahnya jadi induk + tahap anak, tiap tahap satu agen,
+dan serah-terima ditulis di file item — bukan di chat.
+
+- `AGENTS.md` — pembagian kerja, cara ambil/serah, bukti minimum, batas keras.
+- `BOARD.md` — papan semua kategori, dibuat otomatis pada setiap push.
+- `playbooks/` — satu playbook per kategori: `bug`, `airdrop`, `testnet`, `agentic`.
+- `templates/ITEM.md` — template item (status, owner, induk, tahap, serah ke).
+
 ## Mulai dari FreeMilk (iPhone)
 
 1. Di FreeMilk, sambungkan GitHub (Settings / Integrations → GitHub).
@@ -60,7 +71,15 @@ yang mengerjakan.
 
 ## File penting
 
+- `AGENTS.md` — protokol tiga agen: pembagian kerja, rantai tahap, bukti minimum.
 - `BRIDGE.md` — protokol lengkap (format tugas, status, handoff).
+- `BOARD.md` / `BOARD.json` — papan bersama semua kategori (otomatis, jangan diedit tangan).
 - `STATUS.md` — status berjalan.
-- `tasks/` — daftar tugas.
+- `playbooks/` — playbook per kategori: `bug`, `airdrop`, `testnet`, `agentic`.
+- `templates/ITEM.md` — template item baru.
+- `tasks/` — daftar tugas lama (kategori `prompt`).
+- `items/<kategori>/` — item baru dari MCP: `prompt`, `bug`, `airdrop`, `testnet`, `agentic`.
+- `memory/SHARED-MEMORY.md` — ingatan bersama yang dibaca ketiga agen lewat MCP.
+- `mcp/` — server MCP Papao-FreeMilk.
+- `scripts/board.mjs` + `.github/workflows/board.yml` — penyusun papan otomatis.
 - `app/` — starter web app, bisa langsung dibuka FreeMilk.

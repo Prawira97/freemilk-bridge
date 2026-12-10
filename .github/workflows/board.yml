@@ -1,0 +1,38 @@
+name: Papan bersama
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - BOARD.md
+      - BOARD.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: papan-bersama
+  cancel-in-progress: true
+
+jobs:
+  papan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Susun papan
+        run: node scripts/board.mjs
+      - name: Simpan papan bila berubah
+        run: |
+          git add -A -- BOARD.md BOARD.json
+          if git diff --cached --quiet; then
+            echo "Papan tidak berubah."
+            exit 0
+          fi
+          git config user.name "papao-board"
+          git config user.email "papao-board@users.noreply.github.com"
+          git commit -m "Papan bersama diperbarui otomatis [skip ci]"
+          git push

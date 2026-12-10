@@ -19,3 +19,14 @@
   `done` (dikerjakan FreeMilk, diverifikasi Papao 1 Des ~04:35 WITA).
 - TASK-005 — segarkan `app/tasks.html` + rapikan baris agen di layar lebar: status
   `done` (dikerjakan FreeMilk, diverifikasi Papao 2 Des ~12:55 WITA).
+
+
+## Papan bersama
+
+- `AGENTS.md` — protokol tiga agen: induk + tahap anak, ambil/serah, bukti minimum.
+- `BOARD.md` + `BOARD.json` — dibuat otomatis oleh `.github/workflows/board.yml`
+  pada setiap push ke `main`: semua kategori, status, pemilik, antrean siap.
+- `playbooks/bug.md`, `playbooks/airdrop.md`, `playbooks/testnet.md`,
+  `playbooks/agentic.md` — pembagian kerja per kategori.
+- Item baru (bug/airdrop/testnet/agentic) dibuat lewat MCP ke
+  `items/<kategori>/ITEM-NNN-<slug>.md` dengan status `ready`.
