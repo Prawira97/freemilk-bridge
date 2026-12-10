@@ -3,7 +3,7 @@
 Dibuat otomatis oleh `scripts/board.mjs` — jangan diedit tangan.
 Sumber kebenaran tetap file item di `tasks/` dan `items/<kategori>/`.
 
-Diperbarui: 2026-12-10 20:09 WITA — 5 item.
+Diperbarui: 2026-12-10 20:11 WITA — 5 item.
 
 ## Ringkasan
 
@@ -18,6 +18,10 @@ Diperbarui: 2026-12-10 20:09 WITA — 5 item.
 ## Sedang dikerjakan
 
 - (tidak ada)
+
+## Bantuan otomatis (satu agen macet)
+
+- (tidak ada item doing yang diam 3 jam atau lebih)
 
 ## Antrean siap
 
