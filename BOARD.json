@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-10T12:09:47.663Z",
+  "total_items": 5,
+  "categories": {
+    "prompt": {
+      "label": "Tugas Prompt",
+      "counts": {
+        "ready": 0,
+        "doing": 0,
+        "review": 0,
+        "rework": 0,
+        "blocked": 0,
+        "done": 5
+      },
+      "items": [
+        {
+          "path": "tasks/TASK-001-contoh-website.md",
+          "label": "TASK-001",
+          "number": 1,
+          "title": "Rapikan landing page bridge",
+          "status": "done",
+          "owner": "FreeMilk",
+          "category": "prompt",
+          "parent": "",
+          "stage": "",
+          "handoff": ""
+        },
+        {
+          "path": "tasks/TASK-002-mode-gelap.md",
+          "label": "TASK-002",
+          "number": 2,
+          "title": "Tambah mode gelap di landing page",
+          "status": "done",
+          "owner": "FreeMilk",
+          "category": "prompt",
+          "parent": "",
+          "stage": "",
+          "handoff": ""
+        },
+        {
+          "path": "tasks/TASK-003-halaman-daftar-tugas.md",
+          "label": "TASK-003",
+          "number": 3,
+          "title": "Buat halaman daftar tugas",
+          "status": "done",
+          "owner": "FreeMilk",
+          "category": "prompt",
+          "parent": "",
+          "stage": "",
+          "handoff": ""
+        },
+        {
+          "path": "tasks/TASK-004-root-index.md",
+          "label": "TASK-004",
+          "number": 4,
+          "title": "Tambah index.html di root agar bisa di-Run dari FreeMilk",
+          "status": "done",
+          "owner": "FreeMilk",
+          "category": "prompt",
+          "parent": "",
+          "stage": "",
+          "handoff": ""
+        },
+        {
+          "path": "tasks/TASK-005-polish-tasks-html.md",
+          "label": "TASK-005",
+          "number": 5,
+          "title": "Segarkan daftar tugas + rapikan baris agen di layar lebar",
+          "status": "done",
+          "owner": "FreeMilk",
+          "category": "prompt",
+          "parent": "",
+          "stage": "",
+          "handoff": ""
+        }
+      ]
+    },
+    "bug": {
+      "label": "Temuan Bug",
+      "counts": {
+        "ready": 0,
+        "doing": 0,
+        "review": 0,
+        "rework": 0,
+        "blocked": 0,
+        "done": 0
+      },
+      "items": []
+    },
+    "airdrop": {
+      "label": "Garapan Airdrop",
+      "counts": {
+        "ready": 0,
+        "doing": 0,
+        "review": 0,
+        "rework": 0,
+        "blocked": 0,
+        "done": 0
+      },
+      "items": []
+    },
+    "testnet": {
+      "label": "Garapan Testnet",
+      "counts": {
+        "ready": 0,
+        "doing": 0,
+        "review": 0,
+        "rework": 0,
+        "blocked": 0,
+        "done": 0
+      },
+      "items": []
+    },
+    "agentic": {
+      "label": "Garapan Agentic",
+      "counts": {
+        "ready": 0,
+        "doing": 0,
+        "review": 0,
+        "rework": 0,
+        "blocked": 0,
+        "done": 0
+      },
+      "items": []
+    }
+  }
+}
