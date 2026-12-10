@@ -10,9 +10,8 @@ const BEARER = process.env.MCP_BEARER_TOKEN || "";
 const CATEGORIES = ["prompt", "bug", "airdrop", "testnet", "agentic"];
 const STATUSES = ["ready", "doing", "review", "rework", "blocked"];
 
-if (!BEARER && HOST !== "127.0.0.1" && HOST !== "localhost") {
-  throw new Error("MCP_BEARER_TOKEN wajib diisi bila server dibuka ke jaringan publik");
-}
+// Tanpa bearer token server hanya boleh mode baca (repo publik).
+// Mode tulis mewajibkan bearer token + GITHUB_TOKEN, dicek di requireWrite().
 
 async function gh(path, options = {}) {
   const headers = {
@@ -64,6 +63,8 @@ async function allItems() {
   return out;
 }
 function requireWrite() {
+  if (!BEARER) throw new Error(
+    "Mode tulis belum aktif: isi MCP_BEARER_TOKEN di environment server MCP, lalu masukkan token yang sama di FreeMilk.");
   if (!GITHUB_TOKEN) throw new Error(
     "Mode tulis belum aktif: isi GITHUB_TOKEN (fine-grained PAT, hanya repo freemilk-bridge, Contents read/write) di environment server MCP. Jangan kirim token lewat chat.");
 }
@@ -123,7 +124,7 @@ async function callTool(name, args = {}) {
       byStatus[i.status] = (byStatus[i.status] || 0) + 1;
     }
     return { connected: true, repo: repo.full_name, url: repo.html_url,
-      branch: BRANCH, write_mode: Boolean(GITHUB_TOKEN),
+      branch: BRANCH, write_mode: Boolean(BEARER && GITHUB_TOKEN),
       total_items: items.length, by_category: byCategory, by_status: byStatus };
   }
   if (name === "papao_list_items") {
@@ -195,7 +196,7 @@ const sendJson = (res, code, obj) => {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   if (url.pathname === "/health") return sendJson(res, 200,
-    { ok: true, service: "papao-freemilk-mcp", repo: REPO, write_mode: Boolean(GITHUB_TOKEN) });
+    { ok: true, service: "papao-freemilk-mcp", repo: REPO, write_mode: Boolean(BEARER && GITHUB_TOKEN) });
   if (url.pathname !== "/mcp") return sendJson(res, 404, { error: "not found" });
   if (!authorized(req)) return sendJson(res, 401, { error: "unauthorized" });
   if (req.method === "GET") return sendJson(res, 405,
