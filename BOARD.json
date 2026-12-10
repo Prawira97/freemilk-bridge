@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:11:24.778Z",
+  "generated_at": "2026-12-10T12:22:45.784Z",
   "total_items": 5,
   "stuck_hours": 3,
   "rescue": [],
@@ -18,6 +18,7 @@
         {
           "path": "tasks/TASK-001-contoh-website.md",
           "label": "TASK-001",
+          "kind": "TASK",
           "number": 1,
           "title": "Rapikan landing page bridge",
           "status": "done",
@@ -25,11 +26,15 @@
           "category": "prompt",
           "parent": "",
           "stage": "",
-          "handoff": ""
+          "handoff": "",
+          "criteria": "`app/index.html` tampil rapi di preview FreeMilk, judul + 3 kartu agen + link repo terlihat, tidak ada link rusak.",
+          "created": "1 Des 2026 oleh Papao",
+          "verified": ""
         },
         {
           "path": "tasks/TASK-002-mode-gelap.md",
           "label": "TASK-002",
+          "kind": "TASK",
           "number": 2,
           "title": "Tambah mode gelap di landing page",
           "status": "done",
@@ -37,11 +42,15 @@
           "category": "prompt",
           "parent": "",
           "stage": "",
-          "handoff": ""
+          "handoff": "",
+          "criteria": "di `app/index.html` ada tombol \"Mode gelap / terang\" yang berfungsi saat diketik/diketuk — latar jadi gelap + teks jadi terang, dan sebaliknya. Tidak ada link rusak, judul + 3 kartu agen tetap terlihat.",
+          "created": "1 Des 2026 oleh Papao",
+          "verified": ""
         },
         {
           "path": "tasks/TASK-003-halaman-daftar-tugas.md",
           "label": "TASK-003",
+          "kind": "TASK",
           "number": 3,
           "title": "Buat halaman daftar tugas",
           "status": "done",
@@ -49,11 +58,15 @@
           "category": "prompt",
           "parent": "",
           "stage": "",
-          "handoff": ""
+          "handoff": "",
+          "criteria": "ada file baru `app/tasks.html` yang menampilkan",
+          "created": "1 Des 2026 oleh Papao",
+          "verified": ""
         },
         {
           "path": "tasks/TASK-004-root-index.md",
           "label": "TASK-004",
+          "kind": "TASK",
           "number": 4,
           "title": "Tambah index.html di root agar bisa di-Run dari FreeMilk",
           "status": "done",
@@ -61,11 +74,15 @@
           "category": "prompt",
           "parent": "",
           "stage": "",
-          "handoff": ""
+          "handoff": "",
+          "criteria": "ada file `index.html` di root repo yang membuka/mengarahkan ke `app/index.html`; preview/Run FreeMilk menampilkan landing page (termasuk tombol mode gelap). Tidak ada file lain yang diubah, tidak ada link rusak.",
+          "created": "1 Des 2026 oleh Papao",
+          "verified": ""
         },
         {
           "path": "tasks/TASK-005-polish-tasks-html.md",
           "label": "TASK-005",
+          "kind": "TASK",
           "number": 5,
           "title": "Segarkan daftar tugas + rapikan baris agen di layar lebar",
           "status": "done",
@@ -73,7 +90,10 @@
           "category": "prompt",
           "parent": "",
           "stage": "",
-          "handoff": ""
+          "handoff": "",
+          "criteria": "di `app/tasks.html` status TASK-003 jadi `done` dan ada baris TASK-004 `done` (dengan tautan ke file tugasnya); di `app/index.html` nama \"Hermes / HER-01 (Telegram)\" tidak terpotong di layar lebar. Tidak ada file lain yang diubah, tidak ada link rusak, tombol mode gelap tetap jalan di kedua halaman.",
+          "created": "1 Des 2026 oleh Papao",
+          "verified": ""
         }
       ]
     },
