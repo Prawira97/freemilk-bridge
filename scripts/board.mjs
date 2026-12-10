@@ -3,6 +3,7 @@
 // Sumber kebenaran tetap file item; papan ini hanya ringkasan.
 
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const CATEGORIES = ["prompt", "bug", "airdrop", "testnet", "agentic"];
 const STATUSES = ["ready", "doing", "review", "rework", "blocked", "done"];
@@ -13,6 +14,46 @@ const LABELS = {
   testnet: "Garapan Testnet",
   agentic: "Garapan Agentic",
 };
+
+// Satu agen macet = status doing dan file itemnya tidak disentuh commit
+// selama STUCK_HOURS jam. Dua agen lain wajib turun tangan otomatis.
+const STUCK_HOURS = 3;
+const RESCUE = {
+  prompt: [
+    "Hermes: tulis langkah teknis yang kurang, jalankan sampai bisa dibuktikan.",
+    "FreeMilk: kerjakan versi paling kecil dulu supaya ada hasil yang bisa dicek.",
+    "Papao: pecah kriteria selesai jadi dua bagian yang lebih kecil.",
+  ],
+  bug: [
+    "Hermes: reproduksi ulang dengan PoC minimal, catat di langkah mana macet.",
+    "FreeMilk: susun laporan + screenshot dari bukti yang sudah ada.",
+    "Papao: kecilkan scope ke satu titik uji dan tetapkan bukti minimumnya.",
+  ],
+  airdrop: [
+    "Hermes: cek tautan resmi + syarat, tulis persis syarat mana yang gagal.",
+    "FreeMilk: buat tabel status tugas garapan dari bukti yang sudah terkumpul.",
+    "Papao: putuskan lanjut, ganti kampanye, atau blocked.",
+  ],
+  testnet: [
+    "Hermes: jalankan ulang langkah dari nol, catat error persis + hash terakhir.",
+    "FreeMilk: kumpulkan hash + screenshot explorer yang sudah ada jadi halaman bukti.",
+    "Papao: pilih satu langkah terkecil yang harus dibuktikan lebih dulu.",
+  ],
+  agentic: [
+    "Hermes: cek endpoint/dokumentasi dan biaya per langkah.",
+    "FreeMilk: rekap biaya + tangkapan layar dashboard.",
+    "Papao: tetapkan batas biaya baru yang lebih kecil atau blocked.",
+  ],
+};
+
+function lastCommitMs(path) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", path], { encoding: "utf8" }).trim();
+    return out ? Number(out) * 1000 : null;
+  } catch {
+    return null; // tanpa riwayat git, deteksi macet dilewati
+  }
+}
 
 function listFiles(dir) {
   try {
@@ -82,6 +123,24 @@ const rows = CATEGORIES.map((cat) => {
   return `| ${LABELS[cat]} | ${c.ready} | ${c.doing} | ${c.review} | ${c.rework} | ${c.blocked} | ${c.done} | ${total} |`;
 });
 
+// Item doing yang file-nya tidak disentuh commit selama STUCK_HOURS jam
+// dianggap macet; dua agen lain otomatis dipanggil di bawah.
+const now = Date.now();
+const stuck = byStatus("doing")
+  .map((i) => {
+    const last = lastCommitMs(i.path);
+    return { ...i, silent_hours: last === null ? null : Math.floor((now - last) / 3600000) };
+  })
+  .filter((i) => i.silent_hours !== null && i.silent_hours >= STUCK_HOURS);
+
+const rescueBlock = stuck.length
+  ? stuck.map((i) => [
+    `- ${i.label} — ${i.title} — diam ${i.silent_hours} jam — owner ${i.owner || "belum diisi"} — \`${i.path}\``,
+    "  Turun tangan otomatis, tanpa menunggu disuruh:",
+    ...RESCUE[i.category].map((step) => `  - ${step}`),
+  ].join("\n")).join("\n")
+  : `- (tidak ada item doing yang diam ${STUCK_HOURS} jam atau lebih)`;
+
 const perCategory = CATEGORIES.map((cat) => {
   const inCat = items.filter((i) => i.category === cat);
   const body = inCat.length
@@ -108,6 +167,10 @@ ${rows.join("\n")}
 
 ${block(byStatus("doing"), "tidak ada")}
 
+## Bantuan otomatis (satu agen macet)
+
+${rescueBlock}
+
 ## Antrean siap
 
 ${block(byStatus("ready"), "kosong")}
@@ -132,6 +195,14 @@ ${perCategory.join("\n\n")}
 const json = {
   generated_at: new Date().toISOString(),
   total_items: items.length,
+  stuck_hours: STUCK_HOURS,
+  rescue: stuck.map((i) => ({
+    path: i.path,
+    label: i.label,
+    owner: i.owner,
+    silent_hours: i.silent_hours,
+    actions: RESCUE[i.category],
+  })),
   categories: Object.fromEntries(CATEGORIES.map((cat) => [cat, {
     label: LABELS[cat],
     counts: counts[cat],

@@ -36,6 +36,8 @@ item raksasa: Papao memecahnya jadi induk + tahap anak, tiap tahap satu agen,
 dan serah-terima ditulis di file item — bukan di chat.
 
 - `AGENTS.md` — pembagian kerja, cara ambil/serah, bukti minimum, batas keras.
+- Satu agen macet 3 jam → dua agen lain turun tangan otomatis (AGENTS.md bagian 5,
+  terlihat di `BOARD.md` bagian "Bantuan otomatis").
 - `BOARD.md` — papan semua kategori, dibuat otomatis pada setiap push.
 - `playbooks/` — satu playbook per kategori: `bug`, `airdrop`, `testnet`, `agentic`.
 - `templates/ITEM.md` — template item (status, owner, induk, tahap, serah ke).

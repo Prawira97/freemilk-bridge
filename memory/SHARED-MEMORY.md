@@ -21,6 +21,9 @@ Isinya hanya ringkasan kerja yang aman dibagikan. Dilarang menulis secret, seed 
 - Playbook per kategori: `playbooks/bug.md`, `airdrop.md`, `testnet.md`, `agentic.md`.
 - Bukti minimum wajib sebelum `review`; Papao menetapkan `done` hanya dari
   bukti di repo.
+- Satu agen macet (doing tanpa commit 3 jam, atau dua kali rework) → dua agen
+  lain langsung turun tangan otomatis tanpa disuruh; papan menampilkannya di
+  bagian "Bantuan otomatis".
 
 ## Status integrasi
 - MCP Papao FreeMilk Bridge terdeploy di Manufact dan dipakai bersama Papao, FreeMilk, dan Hermes.
