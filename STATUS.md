@@ -30,3 +30,14 @@
   `playbooks/agentic.md` — pembagian kerja per kategori.
 - Item baru (bug/airdrop/testnet/agentic) dibuat lewat MCP ke
   `items/<kategori>/ITEM-NNN-<slug>.md` dengan status `ready`.
+
+
+## MCP Papao-FreeMilk 0.3.0
+
+- Kode lengkap 36 tool ada di `mcp/src/` (`core`, `board`, `github`, `tools`,
+  `server`), diuji `mcp/test/smoke.mjs` lewat `.github/workflows/mcp-test.yml`.
+- Tool baru: claim_item, claim_next, handoff_item, add_note, verify_item,
+  create_stage, list_children, stuck_items, board, activity, item_history,
+  lint, archive_item, append_shared_memory, update_item.
+- Tool baru muncul di chat/agen setelah server MCP di-redeploy di hosting.
+  Cek `https://<host>/health`: harus `tools_total: 36` dan `write_mode: true`.

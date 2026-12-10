@@ -229,7 +229,9 @@ assert.equal(takeover.previous_owner, "FreeMilk");
 assert.match(client.store.get(stuckItem.path), /mengambil alih/);
 log("claim_item force: ambil alih setelah 5 jam macet");
 
-// 11. Papan bersama
+// 11. Papan bersama (item tadi ditulis ulang saat diambil alih, jadi dibuat
+// diam lagi supaya bagian bantuan otomatis terisi)
+client.markSilent(stuckItem.path, 4);
 const board = await tools.callTool("papao_board", {});
 assert.match(board.markdown, /Bantuan otomatis/);
 assert.match(board.markdown, /\| Tugas Prompt \|/);
