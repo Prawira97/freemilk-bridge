@@ -30,6 +30,7 @@ jobs:
         working-directory: .
         run: node scripts/board.mjs
       - name: Pastikan papan berisi bagian wajib
+        working-directory: .
         run: |
           grep -q "Bantuan otomatis" BOARD.md
           grep -q "## Ringkasan" BOARD.md
