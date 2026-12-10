@@ -1,0 +1,36 @@
+name: MCP Papao-FreeMilk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mcp/**"
+      - ".github/workflows/mcp-test.yml"
+  pull_request:
+    paths:
+      - "mcp/**"
+  workflow_dispatch:
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Uji tool tanpa jaringan
+        run: npm test
+      - name: Cek daftar tool bisa dimuat
+        run: node -e "import('./src/tools.mjs').then((m) => { if (m.tools.length < 30) process.exit(1); console.log(m.tools.length + ' tool'); })"
+      - name: Susun papan dari repo
+        working-directory: .
+        run: node scripts/board.mjs
+      - name: Pastikan papan berisi bagian wajib
+        run: |
+          grep -q "Bantuan otomatis" BOARD.md
+          grep -q "## Ringkasan" BOARD.md
+          node -e "const b=require('./BOARD.json'); if (typeof b.total_items!=='number') process.exit(1); console.log('BOARD.json ok:', b.total_items, 'item');"

@@ -1,1 +1,1 @@
-{"description":"Remote MCP bridge between FreeMilk and Papao via Prawira97/freemilk-bridge","engines":{"node":">=20"},"name":"papao-freemilk-mcp","private":true,"scripts":{"start":"node src/server.mjs","test":"node test/smoke.mjs"},"type":"module","version":"0.1.0"}
+{"description":"Remote MCP bridge between FreeMilk, Papao (Muse) and Hermes via Prawira97/freemilk-bridge","engines":{"node":">=20"},"name":"papao-freemilk-mcp","private":true,"scripts":{"start":"node src/server.mjs","test":"node test/smoke.mjs"},"type":"module","version":"0.3.0"}

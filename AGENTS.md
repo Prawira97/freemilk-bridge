@@ -50,11 +50,13 @@ Induk baru `review` setelah semua anaknya `review`/`done`.
 
 **FreeMilk (lewat MCP, tanpa git):**
 
-1. `papao_ready_queue` — lihat antrean; `papao_get_item` untuk isi lengkap.
-2. `papao_update_item_status` → `doing`, note: `Diambil FreeMilk <waktu>`.
-3. Kerjakan. Taruh hasil di web app/preview, ambil screenshot.
-4. `papao_update_item_status` → `review`, note: file yang diubah, cara
-   memverifikasi, yang belum selesai.
+1. `papao_ready_queue` / `papao_claim_next` — lihat antrean lalu ambil satu item
+   sekaligus (`doing` + Owner otomatis), atau `papao_claim_item` untuk item tertentu.
+2. `papao_get_item` — baca isi lengkap sebelum mulai.
+3. Kerjakan. Tambah bukti dengan `papao_add_note` (bagian `bukti`), screenshot
+   dari web app/preview.
+4. `papao_handoff_item` ke agen berikutnya (atau ke Papao dengan status `review`),
+   tulis apa yang selesai dan apa yang belum.
 
 **Hermes (lewat git + Telegram):**
 
@@ -65,10 +67,11 @@ Induk baru `review` setelah semua anaknya `review`/`done`.
 
 **Papao (koordinator):**
 
-1. Baca `BOARD.md` (ringkasan) lalu item yang berstatus `review`.
+1. Baca `BOARD.md` atau `papao_board` (ringkasan + bantuan otomatis), lalu item
+   yang berstatus `review`.
 2. Periksa bukti dari repo/commit/tautan — bukan dari klaim di chat.
-3. `done` bila kriteria terpenuhi, `rework` bila belum (tulis persis apa
-   yang kurang), `blocked` bila perlu Prawira. Catat di `## Hasil`.
+3. `papao_verify_item`: `done` bila kriteria terpenuhi, `rework` bila belum,
+   `blocked` bila perlu Prawira. Catatan wajib menyebut apa yang kurang.
 
 ## 5. Satu agen macet: dua agen lain turun tangan otomatis
 
@@ -159,9 +162,22 @@ Template item: `templates/ITEM.md`. Format lama: `BRIDGE.md`.
 tahu keadaan sekarang dalam satu file; sumber kebenaran tetap file item.
 Papan yang basi bukan alasan: buka file itemnya.
 
-## 11. Batas MCP yang terpasang sekarang
+## 11. Tool MCP yang dipakai ketiganya
 
-Lewat MCP hanya bisa: buat item, ubah status, dan menambah catatan hasil.
-Field `Induk`, `Tahap`, `Serah ke`, dan penggantian `Owner` hanya bisa diubah
-agen yang menulis file lewat git (Papao, Hermes). Karena itu catatan handoff
-lewat MCP wajib menyebut: siapa, tahap apa, bukti apa, apa yang belum selesai.
+Semua bisa dilakukan lewat MCP (versi 0.3.0, 36 tool):
+
+- **Ambil kerja:** `papao_ready_queue`, `papao_claim_next`, `papao_claim_item`
+  (`force=true` untuk ambil alih item macet ≥ 3 jam).
+- **Susun kerja:** `papao_create_item` (dengan `induk`, `tahap`, `serah`),
+  `papao_create_stage`, `papao_list_children`.
+- **Catat hasil:** `papao_add_note` (bukti/hasil/catatan), `papao_handoff_item`,
+  `papao_update_item` (status, owner, tahap, serah ke, induk).
+- **Putuskan:** `papao_verify_item` (`done`/`rework`/`blocked`) hanya Papao.
+- **Lihat keadaan:** `papao_board`, `papao_activity`, `papao_stuck_items`,
+  `papao_category_summary`, `papao_item_history`, `papao_lint`.
+- **Memori bersama:** `papao_get_shared_memory`, `papao_search_shared_memory`,
+  `papao_append_shared_memory`.
+
+Bila `papao_bridge_status` menjawab `write_mode: false`, perintah yang mengubah
+item akan ditolak: isi `MCP_BEARER_TOKEN` + `GITHUB_TOKEN` di server lalu
+masukkan bearer token yang sama di FreeMilk. Baca tetap jalan tanpa itu.
